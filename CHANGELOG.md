@@ -4,7 +4,23 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 Versions correspond to this project's Hard Stop tags (`hsN-baseline`), not
 semantic-version releases.
 
-## [Unreleased — HS6 results freeze] — 2026-11-21
+## [Unreleased — HS7 final readiness] — 2026-11-29
+
+Decision D-HS6-1 closed on the RU-12 feedback. `ppets/analysis/` changed;
+`ppets/simulation/` did not, so no simulation output can change.
+
+### Changed
+- `DEFAULT_METHOD = "model_free"` (was `"loglog"`), matching the report headline; new `DEFAULT_LINK = "loglog"` is the default for `fit_link`. `estimate_threshold` defaults to `(model_free, loglog, logit)`; values are identical, only the order of the returned dict changes.
+- `tests/test_hs6_final.py`: default-method test updated, one test added. Suite: 136 passed.
+
+### Added
+- `validation/hs7_default_check.py` and `evidence/hs7/estimator_default_regeneration.json`: the HS6 analysis re-run on the new default reproduces every value in `evidence/hs6/hs6_results.json`.
+- `evidence/hs7/`: RU-13 rehearsal records (timed demo dry run, link audit, WSL validation re-run).
+
+### Fixed
+- Committed `evidence/hs6/validation/` files restored after a WSL re-run overwrote them (HS7-01).
+
+## [HS6 results freeze — tag `hs6-results-freeze`] — 2026-11-21
 
 `ppets/` changed (one bundle, decision D-HS5-1): fingerprint
 `0c61dd14fdaad6a8` -> `6bb0a813947cbfa0` (as computed by

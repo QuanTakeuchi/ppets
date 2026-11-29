@@ -175,8 +175,13 @@ LINKS = {
     "loglog": dict(cdf=lambda e: np.exp(-np.exp(-e)), pdf=lambda e: np.exp(-e - np.exp(-e)), eta50=-math.log(LN2)),
     "cloglog": dict(cdf=lambda e: 1 - np.exp(-np.exp(e)), pdf=lambda e: np.exp(e - np.exp(e)), eta50=math.log(LN2)),
 }
-DEFAULT_METHOD = "loglog"
-METHODS = ("loglog", "model_free", "logit", "cloglog")
+# HS7 (decision D-HS6-1, closed Nov 29 2026 on the RU-12 feedback): the default
+# follows the report. The F2 stress test (rule set before the run) found log-log
+# intervals unreliable when the true curve is not log-log, so the model-free
+# estimate is the headline and the default; log-log is still returned beside it.
+DEFAULT_METHOD = "model_free"
+DEFAULT_LINK = "loglog"          # parametric link used when a fitted curve is wanted
+METHODS = ("model_free", "loglog", "logit", "cloglog")
 
 
 def group_counts(x: Sequence[float], y: Sequence[int]):
@@ -193,7 +198,7 @@ def group_counts(x: Sequence[float], y: Sequence[int]):
     return lv, k, n
 
 
-def fit_link(x, k, n, link: str = DEFAULT_METHOD, max_iter: int = 200):
+def fit_link(x, k, n, link: str = DEFAULT_LINK, max_iter: int = 200):
     """Binomial GLM on grouped counts by Fisher scoring. Returns (b0, b1) or None."""
     L = LINKS[link]
     x = np.asarray(x, dtype=float)
@@ -264,12 +269,14 @@ class ThresholdEstimate:
 
 
 def estimate_threshold(x: Sequence[float], y: Sequence[int],
-                       methods: Sequence[str] = ("loglog", "model_free", "logit"),
+                       methods: Sequence[str] = (DEFAULT_METHOD, DEFAULT_LINK, "logit"),
                        n_boot: int = 1000, seed: int = 0) -> dict:
     """d* by each method, with a percentile 95% interval from one shared
     bootstrap of the per-level counts (k_b ~ Binomial(n, k/n) at every level,
     equivalent to resampling runs within each level). Returns
-    {method: ThresholdEstimate}. With seed = 1000 + grid size this reproduces
+    {method: ThresholdEstimate}; result[DEFAULT_METHOD] is the headline value.
+    Method order does not change any value (all methods share each bootstrap
+    draw). With seed = 1000 + grid size this reproduces
     evidence/ru09/ru09_results.json Q1 exactly."""
     for m in methods:
         if m != "model_free" and m not in LINKS:

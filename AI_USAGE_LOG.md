@@ -167,6 +167,16 @@ before the stress test had been read, and was wrong (rewritten from the result).
 Not done by the AI: the commit, tag and push; decisions D-HS6-1 and SC9; the
 walkthrough recording; signing below.
 
+## Hard Stop 7 / RU-13 (2026-11-29)
+
+| Period | AI contribution | Verification | Appears in |
+| --- | --- | --- | --- |
+| Nov 29, 2026 | Claude Code (Claude Opus 5.5), working from the RU-12 feedback and the RU-13 assignment: changed `DEFAULT_METHOD` to model-free (D-HS6-1, as the supervisor asked); wrote `validation/hs7_default_check.py`; ran the test suite, validation, a timed technical dry run of the demo and a link audit; restored the overwritten HS6 validation files; updated the report, deck and logs; drafted the RU-13 rehearsal and final-package checklist. | 136 tests; HS6 analysis re-run gives identical values; CI result read from GitHub Actions, not assumed; every link in the audit opened or queried. | `ppets/analysis/`, `tests/test_hs6_final.py`, `validation/hs7_default_check.py`, `evidence/hs7/`, RU-13 package |
+
+Not done by the AI: the spoken, timed rehearsal and its reflection (the
+dry run times the commands only); the commit, tag and push of the HS7 change;
+signing below.
+
 ## Student declaration
 
 Signature: ______________________________          Date: ______________
