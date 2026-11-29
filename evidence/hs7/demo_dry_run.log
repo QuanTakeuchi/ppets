@@ -1,0 +1,43 @@
+# RU-13 technical dry run of DEMO_SCRIPT.md steps 2-4, 2026-11-29 09:49:16 -0500, Python 3.14.4, branch feature/hs7-final-readiness @ 28a5fdd + uncommitted HS7 change
+## run 1
+136 passed in 15.42s
+step2 pytest wall: 16.7 s
+Step 3: 2,700 recorded runs at 30x30
+  model-free (headline)  d* = 0.236  95% CI [0.231, 0.246]
+  log-log                d* = 0.241  95% CI [0.236, 0.245]
+  logistic (HS4)         d* = 0.250  95% CI [0.246, 0.254]
+  published (report Table 19): 0.236 [0.231, 0.246]; 0.241 [0.236, 0.245]; 0.250 [0.246, 0.254]
+
+Step 4: study L30_s4001, density 0.20, replicate 1, seed 2973647020
+  spatial    start: prey 274, predators 185 -> both species alive at generation 150 (prey 624, predators 31)
+  well_mixed start: prey 274, predators 185 -> prey wiped out at generation 4
+  Same starting grid; only partner choice differs (report Section 6.8).
+step3-4 hs6_demo wall: 2.1 s
+## run 2
+136 passed in 15.80s
+step2 pytest wall: 17.1 s
+Step 3: 2,700 recorded runs at 30x30
+  model-free (headline)  d* = 0.236  95% CI [0.231, 0.246]
+  log-log                d* = 0.241  95% CI [0.236, 0.245]
+  logistic (HS4)         d* = 0.250  95% CI [0.246, 0.254]
+  published (report Table 19): 0.236 [0.231, 0.246]; 0.241 [0.236, 0.245]; 0.250 [0.246, 0.254]
+
+Step 4: study L30_s4001, density 0.20, replicate 1, seed 2973647020
+  spatial    start: prey 274, predators 185 -> both species alive at generation 150 (prey 624, predators 31)
+  well_mixed start: prey 274, predators 185 -> prey wiped out at generation 4
+  Same starting grid; only partner choice differs (report Section 6.8).
+step3-4 hs6_demo wall: 2.0 s
+## run 3
+136 passed in 15.48s
+step2 pytest wall: 16.7 s
+Step 3: 2,700 recorded runs at 30x30
+  model-free (headline)  d* = 0.236  95% CI [0.231, 0.246]
+  log-log                d* = 0.241  95% CI [0.236, 0.245]
+  logistic (HS4)         d* = 0.250  95% CI [0.246, 0.254]
+  published (report Table 19): 0.236 [0.231, 0.246]; 0.241 [0.236, 0.245]; 0.250 [0.246, 0.254]
+
+Step 4: study L30_s4001, density 0.20, replicate 1, seed 2973647020
+  spatial    start: prey 274, predators 185 -> both species alive at generation 150 (prey 624, predators 31)
+  well_mixed start: prey 274, predators 185 -> prey wiped out at generation 4
+  Same starting grid; only partner choice differs (report Section 6.8).
+step3-4 hs6_demo wall: 2.1 s

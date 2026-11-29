@@ -1,0 +1,21 @@
+{
+  "question": "Does DEFAULT_METHOD = model_free change any value in evidence/hs6/hs6_results.json?",
+  "default_method": "model_free",
+  "default_link": "loglog",
+  "hs6_analyze_exit_code": 0,
+  "values_identical": true,
+  "key_order_changed": true,
+  "note": "Only the order of keys differs (model_free is now listed first). The committed HS6 files were restored after the comparison.",
+  "code": {
+    "git_commit": "28a5fdd",
+    "uncommitted_changes_in_ppets": true,
+    "ppets_tree_sha256": "5c2646445332bf36"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "logical_cpus": 16
+  }
+}

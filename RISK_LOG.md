@@ -84,6 +84,13 @@ New rows:
 Evidence: `evidence/hs6/`.
 
 - **RL-09 (single-machine evidence) — reduced further.** The HS6 code passed a clean-environment run (`evidence/hs6/clean_run_hs6_py314.json`); still one machine, and CI has not run on it yet (HS6-02).
-- **RL-15 (new): estimator default disagrees with the reported headline.** Likelihood medium, impact medium: a user of the package could quote the log-log d*, which the F2 test found unreliable under a wrong curve. Mitigation: `estimate_threshold` returns model-free beside it; README and report say so. Trigger: decision D-HS6-1.
-- **RL-16 (new): change to frozen code after evidence was produced.** Likelihood low, impact high. Mitigation: F0 byte-identical regeneration of two published studies; regression tests on the published estimates; the RU-09 fingerprint guard still protects the old scripts.
+- **RL-17 (new; listed as RL-15 at HS6, renumbered at HS7 because RL-15 was taken): estimator default disagrees with the reported headline.** Likelihood medium, impact medium: a user of the package could quote the log-log d*, which the F2 test found unreliable under a wrong curve. Mitigation: `estimate_threshold` returns model-free beside it; README and report say so. Trigger: decision D-HS6-1.
+- **RL-18 (new; listed as RL-16 at HS6, renumbered at HS7): change to frozen code after evidence was produced.** Likelihood low, impact high. Mitigation: F0 byte-identical regeneration of two published studies; regression tests on the published estimates; the RU-09 fingerprint guard still protects the old scripts.
 - **RL-01 (Word files in the repository root)** — unchanged.
+
+## Hard Stop 7 / RU-13 (2026-11-29)
+
+- **RL-09 (single-machine evidence) — reduced.** CI run 45087495285 passed on the HS6 merge commit on Windows and Ubuntu (Python 3.14 lock, 3.11 unpinned); a WSL run (Python 3.12.3) passed 12/12 validation checks. macOS remains untested.
+- **RL-17 (estimator default) — closed.** `DEFAULT_METHOD` is now model-free (D-HS6-1); `evidence/hs7/estimator_default_regeneration.json` shows no published value changes.
+- **RL-18 (change to frozen code) — recurred and mitigated.** The D-HS6-1 change edits `ppets/analysis/` after the HS6 freeze. Mitigation as before: the HS6 analysis is re-run on the new code and compared value by value; the change touches no simulation code, so spatial and well-mixed outputs cannot move.
+- **RL-19 (new): live demo fails in the room.** Likelihood low, impact medium. Mitigation: rehearsed fallback ladder (cached outputs, GUI screenshot slide, recorded walkthrough), every step headless except the GUI. Owner: student.

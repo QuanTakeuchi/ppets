@@ -22,7 +22,7 @@ sys.path.insert(0, str(REPO / "validation"))
 
 from hs4_common import read_runs_csv  # noqa: E402
 
-from ppets.analysis import (DEFAULT_METHOD, estimate_threshold, fit_threshold, model_free_d_star,  # noqa: E402
+from ppets.analysis import (DEFAULT_LINK, DEFAULT_METHOD, estimate_threshold, fit_threshold, model_free_d_star,  # noqa: E402
                             pathway_table, wilson_interval)
 from ppets.simulation import CellularAutomatonEngine, SimulationConfig  # noqa: E402
 from ppets.simulation.grid import Grid  # noqa: E402
@@ -45,8 +45,21 @@ L30 = [f"L30_s{s}" for s in range(4001, 4006)]
 
 # ---- 1. estimator regression -------------------------------------------------
 
-def test_default_method_is_loglog():
-    assert DEFAULT_METHOD == "loglog"
+def test_default_method_is_model_free():
+    """D-HS6-1 (closed at HS7): the software default matches the report headline."""
+    assert DEFAULT_METHOD == "model_free"
+    assert DEFAULT_LINK == "loglog"
+
+
+def test_default_call_leads_with_model_free_and_values_unchanged():
+    rows = _rows(L30)
+    x, y = [r["a_value"] for r in rows], [int(r["extinct"]) for r in rows]
+    est = estimate_threshold(x, y, seed=1030)
+    assert next(iter(est)) == DEFAULT_METHOD
+    old_order = estimate_threshold(x, y, methods=("loglog", "model_free", "logit"), seed=1030)
+    for m in old_order:
+        assert est[m] == old_order[m]
+    assert round(est[DEFAULT_METHOD].d_star, 3) == 0.236
 
 
 @pytest.mark.parametrize("size,names", [(30, L30), (20, ["L20_s4011"]), (75, ["L75_s4014", "L75_s4017"])])

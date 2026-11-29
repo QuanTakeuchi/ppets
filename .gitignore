@@ -18,3 +18,7 @@ experiments/output/
 # Video walkthrough transcripts (not part of the repo)
 video1_transcript.md
 video2_transcript.md
+
+# Local virtual environments (RU-13 ISS-05)
+.venv/
+.venv-*/

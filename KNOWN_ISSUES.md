@@ -167,3 +167,19 @@ for the first time since HS4; F0 shows the spatial model's output is unchanged.
 | HS6-04 | No GUI control for `mixing`; well-mixed runs come from scripts or the API only. | Low | Part of LIM-7 / KI-03. |
 | HS5-08 (still open) | `ppets/README.md` still describes the pre-HS4 state. Editing it changes the `ppets/` fingerprint that every HS6 manifest records (`6bb0a813947cbfa0`), so it waits until the HS6 tag exists. | Low | Update in the first commit after `hs6-results-freeze`. |
 | HS6-05 | `validation/ru09_studies.py` refuses to run on the HS6 code (fingerprint guard). Regenerating RU-09 studies needs the `hs4-evidence` tag; F0 shows the HS6 code gives identical spatial output. | Low | By design. |
+
+## Hard Stop 7 / RU-13 (final readiness, 2026-11-29)
+
+### Closed
+
+| ID | How it was closed | Evidence |
+| --- | --- | --- |
+| HS6-01 | Decision D-HS6-1 taken on the RU-12 feedback ("resolve the software's default estimator"): `DEFAULT_METHOD = "model_free"`; the parametric fit keeps log-log as `DEFAULT_LINK`. `estimate_threshold` lists model-free first. No published value changes. | `tests/test_hs6_final.py::test_default_method_is_model_free`, `::test_default_call_leads_with_model_free_and_values_unchanged`; `evidence/hs7/estimator_default_regeneration.json` (hs6_analyze.py re-run: values identical, only key order differs) |
+| HS6-02 | CI ran on the pushed HS6 merge commit `28a5fdd` (tag `hs6-results-freeze`): GitHub Actions run 45087495285, 2026-11-23, green on windows-latest 3.14 (lock), ubuntu-latest 3.14 (lock) and ubuntu-latest 3.11 (unpinned). | Actions run 45087495285 |
+
+### New
+
+| ID | Issue | Severity | Status |
+| --- | --- | --- | --- |
+| HS7-01 | Re-running `validation/run_validation.py --out evidence/hs6/validation` from WSL (Python 3.12.3, Qt wayland) on Nov 22 overwrote four committed HS6 validation files (12/12 passed). | Low | The committed HS6 files were restored; the WSL re-run is kept as extra cross-environment evidence in `evidence/hs7/wsl_validation_rerun_2026-11-22/`. Rehearsal re-runs now write to `evidence/hs7/`. |
+| HS7-02 | `RISK_LOG.md` used RL-15 and RL-16 twice (HS5 and HS6 entries). | Low | HS6 entries renumbered RL-17 and RL-18. |

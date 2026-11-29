@@ -1,0 +1,21 @@
+{
+  "output": "estimator_default_regeneration.json",
+  "output_sha256": "81877f38a6dbc0a3",
+  "script": "validation/hs7_default_check.py",
+  "command": "python validation/hs7_default_check.py ",
+  "generated_at": "2026-11-29 09:43:24 -0500",
+  "wall_seconds": 41.6,
+  "code": {
+    "git_commit": "28a5fdd",
+    "uncommitted_changes_in_ppets": true,
+    "ppets_tree_sha256": "5c2646445332bf36"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "logical_cpus": 16
+  },
+  "params": {}
+}
